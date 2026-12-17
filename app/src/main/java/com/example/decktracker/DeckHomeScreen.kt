@@ -40,7 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -53,7 +53,7 @@ private data class DeckPreview(
     val folder: String,
     val updated: String,
     val tags: String,
-    val colors: List<Color>,
+    val colors: List<Int>,
     val colorLabels: List<String>,
 )
 
@@ -65,7 +65,7 @@ private val sampleDecks = listOf(
         folder = "Guild Box",
         updated = "Updated 7 mo. ago",
         tags = "Elves, -1/-1 Counters, Reanimator",
-        colors = listOf(Color(0xFF536B42), Color(0xFFB88A5A), Color(0xFF263B31)),
+        colors = listOf(R.color.mana_green, R.color.mana_black),
         colorLabels = listOf("G", "B"),
     ),
     DeckPreview(
@@ -75,7 +75,7 @@ private val sampleDecks = listOf(
         folder = "Guild Box",
         updated = "Updated 12 mo. ago",
         tags = "Elves, Politics, Group Hug, Tokens",
-        colors = listOf(Color(0xFF725C4E), Color(0xFFB7A58B), Color(0xFF313B43)),
+        colors = listOf(R.color.mana_green, R.color.mana_white),
         colorLabels = listOf("G", "W"),
     ),
     DeckPreview(
@@ -85,7 +85,7 @@ private val sampleDecks = listOf(
         folder = "Genic Box",
         updated = "Updated 13 mo. ago",
         tags = "Squirrels, Food",
-        colors = listOf(Color(0xFF7F5D38), Color(0xFF78904D), Color(0xFF3B4532)),
+        colors = listOf(R.color.mana_green, R.color.mana_black),
         colorLabels = listOf("G", "B"),
     ),
     DeckPreview(
@@ -95,12 +95,12 @@ private val sampleDecks = listOf(
         folder = "Genic Box",
         updated = "Updated 16 mo. ago",
         tags = "Group Hug, Alternate Wincon, Draw",
-        colors = listOf(Color(0xFF567886), Color(0xFFB4A96F), Color(0xFF374951)),
+        colors = listOf(R.color.mana_blue, R.color.mana_white, R.color.mana_green),
         colorLabels = listOf("U", "W", "G"),
     ),
 )
 
-private val deckFolders = listOf("Guild Box", "Genic Box", "Eclipse Box", "Boulder Box", "Deprecated")
+private val deckFolders = listOf("Guild Box", "Genic Box", "Eclipse Box", "Boulder Box")
 
 @Composable
 fun DeckHomeScreen(
@@ -120,9 +120,9 @@ fun DeckHomeScreen(
     MaterialTheme(colorScheme = darkColorScheme()) {
         Scaffold(
             modifier = modifier.fillMaxSize(),
-            containerColor = Color(0xFF171717),
+            containerColor = colorResource(R.color.app_background),
             bottomBar = {
-                NavigationBar(containerColor = Color(0xFF202020)) {
+                NavigationBar(containerColor = colorResource(R.color.navigation_bar)) {
                     listOf("Decks", "Cards", "More").forEach { tab ->
                         NavigationBarItem(
                             selected = selectedTab == tab,
@@ -136,8 +136,8 @@ fun DeckHomeScreen(
             floatingActionButton = {
                 FloatingActionButton(
                     onClick = onAddDeck,
-                    containerColor = Color(0xFFB9D7C0),
-                    contentColor = Color(0xFF152018),
+                    containerColor = colorResource(R.color.mana_green),
+                    contentColor = colorResource(R.color.mana_green),
                 ) {
                     Text("+", style = MaterialTheme.typography.headlineMedium)
                 }
@@ -163,6 +163,7 @@ fun DeckHomeScreen(
                     ) {
                         Text(
                             "My Decks",
+                            color = colorResource(R.color.text_white),
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                         )
@@ -193,19 +194,23 @@ fun DeckHomeScreen(
                         Button(
                             onClick = { selectedFolder = null },
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = if (selectedFolder == null) Color(0xFF35443A) else Color(0xFF292929),
+                                containerColor = if (selectedFolder == null) colorResource(R.color.mana_green) else colorResource(R.color.control_surface),
+                                contentColor = colorResource(R.color.text_white),
                             ),
                         ) {
                             Text("Folders")
                         }
                         Button(
                             onClick = { selectedFolder = null },
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF292929)),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = colorResource(R.color.control_surface),
+                                contentColor = colorResource(R.color.text_white),
+                            ),
                         ) {
                             Text("Filter")
                         }
                         Spacer(Modifier.weight(1f))
-                        Text("Updated ⌄", color = Color(0xFFCFD2CE), style = MaterialTheme.typography.labelLarge)
+                        Text("Updated ⌄", color = colorResource(R.color.secondary_text), style = MaterialTheme.typography.labelLarge)
                     }
                 }
 
@@ -216,7 +221,7 @@ fun DeckHomeScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text("FOLDERS", style = MaterialTheme.typography.labelLarge, color = Color(0xFFB8BDB9))
+                            Text("FOLDERS", style = MaterialTheme.typography.labelLarge, color = colorResource(R.color.text_white))
                             TextButton(onClick = { selectedFolder = null }) {
                                 Text("See all")
                             }
@@ -244,8 +249,8 @@ fun DeckHomeScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("YOUR DECKS", style = MaterialTheme.typography.labelLarge, color = Color(0xFFB8BDB9))
-                        Text("${visibleDecks.size}", color = Color(0xFFB8BDB9))
+                        Text("YOUR DECKS", style = MaterialTheme.typography.labelLarge, color = colorResource(R.color.text_white))
+                        Text("${visibleDecks.size}", color = colorResource(R.color.tertiary_text))
                     }
                 }
 
@@ -254,7 +259,7 @@ fun DeckHomeScreen(
                         Text(
                             "No decks found. Try another search or folder.",
                             modifier = Modifier.padding(vertical = 24.dp),
-                            color = Color(0xFFB8BDB9),
+                            color = colorResource(R.color.tertiary_text),
                         )
                     }
                 } else {
@@ -276,13 +281,13 @@ private fun FolderChip(
     Button(
         onClick = onClick,
         colors = ButtonDefaults.buttonColors(
-            containerColor = if (selected) Color(0xFF35443A) else Color(0xFF242424),
+            containerColor = if (selected) colorResource(R.color.mana_green) else colorResource(R.color.unselected_folder_surface),
         ),
         shape = RoundedCornerShape(10.dp),
     ) {
-        Text("▰", color = Color(0xFFE0E2DE))
+        Text("▰", color = colorResource(R.color.primary_icon))
         Spacer(Modifier.width(7.dp))
-        Text(name, maxLines = 1)
+        Text(name, color = colorResource(R.color.text_white), maxLines = 1)
     }
 }
 
@@ -291,7 +296,7 @@ private fun DeckCard(deck: DeckPreview) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF222222)),
+        colors = CardDefaults.cardColors(containerColor = colorResource(R.color.card_surface)),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
         Column {
@@ -299,14 +304,14 @@ private fun DeckCard(deck: DeckPreview) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(150.dp)
-                    .background(Brush.linearGradient(deck.colors)),
+                    .background(Brush.linearGradient(deck.colors.map { colorResource(it) })),
             ) {
                 Text(
                     "✦",
                     modifier = Modifier
                         .align(Alignment.Center)
                         .padding(bottom = 16.dp),
-                    color = Color.White.copy(alpha = 0.28f),
+                    color = colorResource(R.color.white_overlay),
                     style = MaterialTheme.typography.displayLarge,
                 )
                 Text(
@@ -315,9 +320,9 @@ private fun DeckCard(deck: DeckPreview) {
                         .align(Alignment.BottomEnd)
                         .padding(10.dp)
                         .clip(RoundedCornerShape(6.dp))
-                        .background(Color.Black.copy(alpha = 0.55f))
+                        .background(colorResource(R.color.black_overlay))
                         .padding(horizontal = 8.dp, vertical = 4.dp),
-                    color = Color.White,
+                    color = colorResource(R.color.text_white),
                     style = MaterialTheme.typography.labelSmall,
                 )
             }
@@ -330,15 +335,15 @@ private fun DeckCard(deck: DeckPreview) {
                 verticalAlignment = Alignment.Top,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(deck.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(deck.name, color = colorResource(R.color.text_white), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(3.dp))
                     Text(
                         "${deck.commander} · ${deck.cardCount} cards",
-                        color = Color(0xFFB8BDB9),
+                        color = colorResource(R.color.tertiary_text),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
-                Text("⋮", color = Color(0xFFB8BDB9), style = MaterialTheme.typography.titleLarge)
+                Text("⋮", color = colorResource(R.color.tertiary_text), style = MaterialTheme.typography.titleLarge)
             }
 
             Row(
@@ -349,20 +354,26 @@ private fun DeckCard(deck: DeckPreview) {
             ) {
                 deck.colorLabels.forEach { color ->
                     val swatch = when (color) {
-                        "W" -> Color(0xFFE7E0C8)
-                        "U" -> Color(0xFF75AFC4)
-                        "B" -> Color(0xFF8A7B8C)
-                        "R" -> Color(0xFFCF765D)
-                        else -> Color(0xFF84A978)
+                        "W" -> R.color.mana_white
+                        "U" -> R.color.mana_blue
+                        "B" -> R.color.mana_black
+                        "R" -> R.color.mana_red
+                        "G" -> R.color.mana_green
+                        "C" -> R.color.mana_colorless
+                        else -> R.color.mana_colorless
+                    }
+                    val labelColor = when (color) {
+                        "W", "C" -> R.color.navigation_bar
+                        else -> R.color.text_white
                     }
                     Box(
                         modifier = Modifier
                             .size(22.dp)
                             .clip(CircleShape)
-                            .background(swatch),
+                            .background(colorResource(swatch)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(color, color = Color(0xFF202020), style = MaterialTheme.typography.labelSmall)
+                        Text(color, color = colorResource(labelColor), style = MaterialTheme.typography.labelSmall)
                     }
                 }
             }
@@ -371,11 +382,11 @@ private fun DeckCard(deck: DeckPreview) {
                 modifier = Modifier.padding(start = 14.dp, top = 10.dp, end = 14.dp, bottom = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("◆", color = Color(0xFFB9D7C0), style = MaterialTheme.typography.labelMedium)
+                Text("◆", color = colorResource(R.color.mana_green), style = MaterialTheme.typography.labelMedium)
                 Spacer(Modifier.width(7.dp))
                 Text(
                     deck.tags,
-                    color = Color(0xFFCFD2CE),
+                    color = colorResource(R.color.secondary_text),
                     style = MaterialTheme.typography.bodySmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

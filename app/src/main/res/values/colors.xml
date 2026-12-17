@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_background">#171717</color>
+    <color name="navigation_bar">#202020</color>
+    <color name="card_surface">#222222</color>
+    <color name="control_surface">#292929</color>
+    <color name="unselected_folder_surface">#242424</color>
+    <color name="primary_icon">#E0E2DE</color>
+    <color name="secondary_text">#CFD2CE</color>
+    <color name="tertiary_text">#B8BDB9</color>
+    <color name="text_white">#FFFFFFFF</color>
+    <color name="black_overlay">#8C000000</color>
+    <color name="white_overlay">#47FFFFFF</color>
+
+    <color name="mana_white">#F8F6D8</color>
+    <color name="mana_blue">#0E68AB</color>
+    <color name="mana_black">#150B00</color>
+    <color name="mana_red">#D3202A</color>
+    <color name="mana_green">#00733E</color>
+    <color name="mana_colorless">#CCC2C0</color>
+
+    <color name="color_accent">#000000</color>
+    <color name="launcher_background">#242424</color>
+    <color name="splash_background">#242424</color>
+</resources>
